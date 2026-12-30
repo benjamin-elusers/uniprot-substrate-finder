@@ -1,6 +1,6 @@
 # uniprot-substrate-finder
 
-A clean, modular, human-readable R pipeline that assigns **substrate classes** (`SmallMol`, `Macro`, `NonMetabolic`, `non_catalytic`), **chemical/macromolecular subtypes**, **confidence tiers**, and **exact Rhea–ChEBI substrate molecules** to eukaryotic reference enzymes and non-enzymes extracted by [`uniprot-enzyme-finder`](../uniprot-enzyme-finder).
+A clean, modular, human-readable R pipeline that assigns **substrate classes** (`SmallMol`, `Macro`, `NonMetabolic`, `non_catalytic`), **chemical/macromolecular subtypes**, **confidence tiers**, and **exact Rhea–ChEBI substrate molecules** to eukaryotic reference enzymes and non-enzymes extracted by [`uniprot-enzyme-finder`](https://github.com/benjamin-elusers/uniprot-enzyme-finder).
 
 ---
 
