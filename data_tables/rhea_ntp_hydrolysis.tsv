@@ -1,0 +1,6 @@
+rhea_master_id	sub_class	sub_type	reaction_name
+13065	NonMetabolic	Currency_Only	ATP + H2O = ADP + phosphate + H+
+19669	NonMetabolic	Currency_Only	GTP + H2O = GDP + phosphate + H+
+17829	NonMetabolic	Currency_Only	UTP + H2O = UDP + phosphate + H+
+23916	NonMetabolic	Currency_Only	CTP + H2O = CDP + phosphate + H+
+22688	NonMetabolic	Currency_Only	nucleoside triphosphate + H2O = nucleoside diphosphate + phosphate + H+

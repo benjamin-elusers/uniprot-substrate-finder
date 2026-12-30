@@ -1,0 +1,27 @@
+ec_pattern	match_type	sub_class	sub_type	description
+2.7.10.	prefix	Macro	Protein	Protein-tyrosine kinases
+2.7.11.	prefix	Macro	Protein	Protein-serine/threonine kinases
+2.7.12.	prefix	Macro	Protein	Dual-specificity protein kinases
+2.3.2.	prefix	Macro	Protein	Aminoacyltransferases / E2-E3 ubiquitin-like enzymes
+3.4.	prefix	Macro	Protein	Peptidases / proteases
+3.1.3.16	exact	Macro	Protein	Protein-serine/threonine phosphatase
+3.1.3.48	exact	Macro	Protein	Protein-tyrosine phosphatase
+2.7.7.7	exact	Macro	DNA	DNA-directed DNA polymerase
+3.1.11.	prefix	Macro	DNA	Exodeoxyribonucleases producing 5'-phosphomonoesters
+3.1.21.	prefix	Macro	DNA	Endodeoxyribonucleases producing 5'-phosphomonoesters
+3.1.22.	prefix	Macro	DNA	Endodeoxyribonucleases producing 3'-phosphomonoesters
+5.6.2.	prefix	Macro	DNA	DNA topoisomerases and DNA conformation enzymes
+6.5.1.1	exact	Macro	DNA	DNA ligase (ATP)
+6.5.1.2	exact	Macro	DNA	DNA ligase (NAD+)
+2.7.7.6	exact	Macro	RNA	DNA-directed RNA polymerase
+2.7.7.19	exact	Macro	RNA	Polynucleotide adenylyltransferase (poly(A) polymerase)
+2.7.7.48	exact	Macro	RNA	RNA-directed RNA polymerase
+3.1.13.	prefix	Macro	RNA	Exoribonucleases producing 5'-phosphomonoesters
+3.1.26.	prefix	Macro	RNA	Endoribonucleases producing 5'-phosphomonoesters
+3.1.27.	prefix	Macro	RNA	Endoribonucleases producing 3'-phosphomonoesters
+6.1.1.	prefix	Macro	RNA	Aminoacyl-tRNA synthetases
+6.5.1.3	exact	Macro	RNA	RNA ligase (ATP)
+6.5.1.	prefix	Macro	DNA_RNA	Nucleic acid ligases (phosphoric-ester bond forming)
+3.6.4.	prefix	NonMetabolic	Currency_Only	ATP-hydrolyzing motors / helicases / chaperones
+3.6.5.	prefix	NonMetabolic	Currency_Only	GTP-hydrolyzing GTPases / translation factors
+7.	prefix	NonMetabolic	Currency_Only	Translocases (membrane transport coupled catalysis)

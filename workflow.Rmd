@@ -1,0 +1,203 @@
+---
+title: "uniprot-substrate-finder: Sequential Pipeline Workflow"
+author: "uniprot-substrate-finder"
+date: "`r format(Sys.Date(), '%Y-%m-%d')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: flatly
+params:
+  run_pipeline: false
+  run_benchmarks: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+source("config.R")
+library(data.table)
+library(knitr)
+```
+
+## Overview
+
+This notebook runs and inspects the complete **uniprot-substrate-finder** pipeline sequentially.
+All paths and biological thresholds are defined in a single file: **`config.R`** (zero command-line arguments).
+
+- Set `params$run_pipeline = true` to re-execute Steps 00–06 from scratch.
+- Set `params$run_benchmarks = true` to re-execute the 3 standalone benchmarks under `benchmarks/`.
+- By default (`false`), knitting displays the latest verified summary tables and figures instantly.
+
+---
+
+## Step 00 — Extract Reference Eukaryotic Proteins
+
+Reads the upstream UniProt v30 Parquet datasets from `uniprot-enzyme-finder` lazily via Arrow, extracts non-plant eukaryotic reference proteomes (`human` reviewed-only, `PE 1–3` for non-enzymes), deduplicates identical rows from `part_500000.parquet`, and checks zero overlap.
+
+```{r step00, eval=params$run_pipeline}
+source(file.path(ROOT_DIR, "scripts/00_extract_euk_reference.R"))
+```
+
+```{r step00_summary}
+if (file.exists(file.path(OUT_REF, "step00_summary.tsv"))) {
+  kable(fread(file.path(OUT_REF, "step00_summary.tsv")),
+        caption = "Step 00: Extracted Eukaryotic Reference Sets")
+}
+```
+
+---
+
+## Step 01 — Define `enz_class` & Subset Flags
+
+Assigns the original 5-level **`enz_class`** (`consensus`, `inferred`, `putative`, `nonenzyme`, `uncharacterized`), applies curated GO MF and protein-name filters, and exports **`UNIPROT_EUK_FLAGS.tsv.gz`** (19 columns: `accession`, `organism_id`, subset & clade-holdout flags including `is_reviewed`, `is_pe12`, `is_human`, `is_yeast`, `is_primate`, `is_saccharomyces`, `is_saccharomycetales`, `is_unchar_go`, `is_pseudo`, and `exclude_train`).
+
+```{r step01, eval=params$run_pipeline}
+source(file.path(ROOT_DIR, "scripts/01_define_enzyme_classes.R"))
+```
+
+```{r step01_summary}
+if (file.exists(file.path(OUT_ENZ_CLASS, "step01_class_summary.tsv"))) {
+  kable(fread(file.path(OUT_ENZ_CLASS, "step01_class_summary.tsv")),
+        caption = "Step 01: Enzyme Class & Filter Counts")
+}
+```
+
+---
+
+## Step 02 — Extract Structured Substrate Evidence
+
+Builds the official Rhea master catalog (SPARQL RDF ontology + `isTransport` + `rhea2go` + currency/carrier/small-mol-polymer tables) and EC catalog (`ec_substrate_rules.tsv` + `ec2go` + `rhea2ec`), then extracts GO DAG, EC, Rhea, and curated UniPathway evidence across all eukaryotic enzymes.
+
+```{r step02, eval=params$run_pipeline}
+source(file.path(ROOT_DIR, "scripts/02_extract_substrate_evidence.R"))
+```
+
+```{r step02_summary}
+if (file.exists(file.path(OUT_EVID, "step02_evidence_summary.tsv"))) {
+  kable(fread(file.path(OUT_EVID, "step02_evidence_summary.tsv")),
+        caption = "Step 02: Evidence Availability Across Eukaryotic Enzymes")
+}
+```
+
+---
+
+## Step 03 — Classify Substrates & Subtypes
+
+Classifies each eukaryotic enzyme into **`sub_class`** (`SmallMol`, `Macro`, `NonMetabolic`, `Conflict`, `Unclassified`), substrate-focused **`sub_type`** (7 balanced `SmallMol` chemical classes + 6 `Macro` subtypes + `Currency_Only`), and **`sub_tier`** (`Gold` ≥2 concordant sources vs. `Silver` 1 source), using `prefer_macro_over_ntp = TRUE`.
+
+```{r step03, eval=params$run_pipeline}
+source(file.path(ROOT_DIR, "scripts/03_classify_euk_substrates.R"))
+```
+
+```{r step03_summary}
+if (file.exists(file.path(OUT_CLASS, "step03_class_summary.tsv"))) {
+  kable(fread(file.path(OUT_CLASS, "step03_class_summary.tsv")),
+        caption = "Step 03: Eukaryotic Substrate Class x Tier Summary")
+}
+```
+
+---
+
+## Step 04 — Extract Exact Substrate Molecules (Rhea–ChEBI)
+
+Produces the 8-column companion table **`UNIPROT_EUK_EXACT_SUBSTRATES.tsv.gz`** (1 row per unique accession with Rhea ID), separating non-currency main substrates from currency/cofactor molecules and tagging **`sub_evidence`** (`Exp`, `Curated`, `Automated`).
+
+```{r step04, eval=params$run_pipeline}
+source(file.path(ROOT_DIR, "scripts/04_extract_exact_substrates.R"))
+```
+
+```{r step04_summary}
+if (file.exists(file.path(OUT_EXACT, "step04_exact_summary.tsv"))) {
+  kable(fread(file.path(OUT_EXACT, "step04_exact_summary.tsv")),
+        caption = "Step 04: Exact Non-Currency ChEBI Substrate Coverage")
+}
+```
+
+---
+
+## Step 05 — Build Master & Extended Integrated Datasets
+
+Combines Steps 01 and 03 (setting characterized non-enzymes strictly to `sub_class = "non_catalytic"`, `sub_type = "none"`) and adds two simplified ML-ready label columns (**`train_enzyme`** and **`train_substrate`**) into:
+
+- **`UNIPROT_EUK_SUBSTRATE_MASTER.tsv.gz`** (10 columns, compact human-readable)
+- **`UNIPROT_EUK_TAXONOMY.tsv`** (2,889 × 10 compact 1:1 lookup mapping `organism_id` to `organism_name`, `kingdom`, `lineage`, and clade-holdout flags; use `scripts/util_map_taxonomy.R` or `attach_taxonomy()`)
+- **`UNIPROT_EUK_SUBSTRATE_FULL.parquet`** (24 columns, extended with `kingdom`, `lineage`, per-source calls, and `exclude_train`)
+
+```{r step05, eval=params$run_pipeline}
+source(file.path(ROOT_DIR, "scripts/05_build_master_datasets.R"))
+```
+
+```{r step05_train_summary}
+tsum <- file.path(OUT_MASTER, "step05_training_labels_summary.tsv")
+if (file.exists(tsum)) {
+  kable(fread(tsum),
+        caption = "Step 05: Simplified ML Training Label Counts (train_enzyme & train_substrate)")
+}
+```
+
+```{r step05_summary}
+if (file.exists(file.path(OUT_MASTER, "step05_subtype_distribution_by_scope.tsv"))) {
+  dt_sc <- fread(file.path(OUT_MASTER, "step05_subtype_distribution_by_scope.tsv"))
+  kable(dt_sc[sub_class %in% c("SmallMol", "Macro", "NonMetabolic")],
+        caption = "Step 05: Subtype Shares Across All Eukaryotes, Human (Reviewed), and Yeast (HQ)")
+}
+```
+
+---
+
+## Step 06 — Summary Figures
+
+```{r step06, eval=params$run_pipeline}
+source(file.path(ROOT_DIR, "scripts/06_plot_euk_summary.R"))
+```
+
+```{r show_fig1, echo=FALSE, out.width="100%"}
+f1 <- file.path(OUT_FIG, "fig1_euk_evidence_availability.png")
+if (file.exists(f1)) knitr::include_graphics(f1)
+```
+
+```{r show_fig2, echo=FALSE, out.width="100%"}
+f2 <- file.path(OUT_FIG, "fig2_euk_substrate_classes.png")
+if (file.exists(f2)) knitr::include_graphics(f2)
+```
+
+```{r show_fig3, echo=FALSE, out.width="100%"}
+f3 <- file.path(OUT_FIG, "fig3_subtype_scopes_and_exact.png")
+if (file.exists(f3)) knitr::include_graphics(f3)
+```
+
+---
+
+## Standalone Benchmarks (`benchmarks/`)
+
+Benchmarks are **not required** to run the core pipeline and are kept strictly separate.
+
+```{r run_benchmarks, eval=params$run_benchmarks}
+source(file.path(BENCH_DIR, "01_nonenzyme_leakage/run_nonenzyme_leakage.R"))
+source(file.path(BENCH_DIR, "01_nonenzyme_leakage/plot_nonenzyme_leakage.R"))
+source(file.path(BENCH_DIR, "02_yeast_rosario/run_yeast_rosario.R"))
+source(file.path(BENCH_DIR, "02_yeast_rosario/plot_yeast_rosario.R"))
+source(file.path(BENCH_DIR, "03_uncharacterized/run_unchar_benchmark.R"))
+source(file.path(BENCH_DIR, "03_uncharacterized/plot_unchar_benchmark.R"))
+```
+
+### Benchmark 1: Non-Enzyme Substrate Signal Leakage
+
+```{r b1_tbl}
+b1 <- file.path(BENCH_DIR, "01_nonenzyme_leakage/output/nonenzyme_leakage_summary.tsv")
+if (file.exists(b1)) kable(fread(b1), caption = "Non-Enzyme False-Positive Leakage Rate (%)")
+```
+
+### Benchmark 2: Yeast vs. Rosario Manual Curation
+
+```{r b2_tbl}
+b2 <- file.path(BENCH_DIR, "02_yeast_rosario/output/yeast_combination_benchmark.tsv")
+if (file.exists(b2)) kable(fread(b2), caption = "Progressive Rule Combinations vs. Rosario (n = 1,816)")
+```
+
+### Benchmark 3: 3-Axis Uncharacterized Protein Analysis
+
+```{r b3_tbl}
+b3 <- file.path(BENCH_DIR, "03_uncharacterized/output/unchar_3axis_patterns.tsv")
+if (file.exists(b3)) kable(fread(b3), caption = "3 Independent Uncharacterized Axes (n = 6,066 yeast proteins)")
+```

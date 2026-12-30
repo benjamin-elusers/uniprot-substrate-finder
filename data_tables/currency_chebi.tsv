@@ -1,0 +1,61 @@
+chebi_id	name	role
+CHEBI:15377	H2O	solvent
+CHEBI:15378	H+	proton
+CHEBI:16234	OH-	ion
+CHEBI:15379	O2	gas
+CHEBI:16526	CO2	gas
+CHEBI:17544	HCO3-	inorganic
+CHEBI:16240	H2O2	reactive_oxygen
+CHEBI:28938	NH4+	inorganic
+CHEBI:16134	NH3	inorganic
+CHEBI:43474	phosphate (pH 7.3)	phosphate
+CHEBI:18367	phosphate	phosphate
+CHEBI:33019	diphosphate (pH 7.3)	phosphate
+CHEBI:29888	diphosphate	phosphate
+CHEBI:30616	ATP (pH 7.3)	nucleotide_currency
+CHEBI:15422	ATP	nucleotide_currency
+CHEBI:456216	ADP (pH 7.3)	nucleotide_currency
+CHEBI:16761	ADP	nucleotide_currency
+CHEBI:456215	AMP (pH 7.3)	nucleotide_currency
+CHEBI:16027	AMP	nucleotide_currency
+CHEBI:37565	GTP (pH 7.3)	nucleotide_currency
+CHEBI:15996	GTP	nucleotide_currency
+CHEBI:58189	GDP (pH 7.3)	nucleotide_currency
+CHEBI:17552	GDP	nucleotide_currency
+CHEBI:58115	GMP (pH 7.3)	nucleotide_currency
+CHEBI:17345	GMP	nucleotide_currency
+CHEBI:46398	UTP (pH 7.3)	nucleotide_currency
+CHEBI:58223	UDP (pH 7.3)	nucleotide_currency
+CHEBI:37563	CTP (pH 7.3)	nucleotide_currency
+CHEBI:58069	CDP (pH 7.3)	nucleotide_currency
+CHEBI:57540	NAD+ (pH 7.3)	redox_cofactor
+CHEBI:15846	NAD+	redox_cofactor
+CHEBI:57945	NADH (pH 7.3)	redox_cofactor
+CHEBI:16908	NADH	redox_cofactor
+CHEBI:58349	NADP+ (pH 7.3)	redox_cofactor
+CHEBI:18009	NADP+	redox_cofactor
+CHEBI:57783	NADPH (pH 7.3)	redox_cofactor
+CHEBI:16474	NADPH	redox_cofactor
+CHEBI:57692	FAD (pH 7.3)	redox_cofactor
+CHEBI:16238	FAD	redox_cofactor
+CHEBI:58307	FADH2 (pH 7.3)	redox_cofactor
+CHEBI:17877	FADH2	redox_cofactor
+CHEBI:58210	FMN (pH 7.3)	redox_cofactor
+CHEBI:57618	FMNH2 (pH 7.3)	redox_cofactor
+CHEBI:57287	CoA (pH 7.3)	acyl_cofactor
+CHEBI:15346	CoA	acyl_cofactor
+CHEBI:59789	S-adenosyl-L-methionine (pH 7.3)	methyl_cofactor
+CHEBI:57856	S-adenosyl-L-homocysteine (pH 7.3)	methyl_cofactor
+CHEBI:29101	Na+	metal_ion
+CHEBI:29103	K+	metal_ion
+CHEBI:29108	Ca2+	metal_ion
+CHEBI:18420	Mg2+	metal_ion
+CHEBI:17996	Cl-	ion
+CHEBI:29105	Zn2+	metal_ion
+CHEBI:29033	Fe2+	metal_ion
+CHEBI:29034	Fe3+	metal_ion
+CHEBI:49552	Cu+	metal_ion
+CHEBI:29036	Cu2+	metal_ion
+CHEBI:29035	Mn2+	metal_ion
+CHEBI:18276	H2	gas
+CHEBI:10545	e-	electron

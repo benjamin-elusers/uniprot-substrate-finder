@@ -1,0 +1,25 @@
+go_id	ontology	sub_type	exclude_go_ids	description
+GO:0006520	BP	AminoAcid	NA	Amino acid metabolic process
+GO:0009308	BP	AminoAcid	NA	Amine metabolic process
+GO:0006595	BP	AminoAcid	NA	Polyamine metabolic process
+GO:0005975	BP	Carbohydrate	GO:0005976	Carbohydrate metabolic process (excl. polysaccharide)
+GO:0019751	BP	Carbohydrate	NA	Polyol metabolic process
+GO:0009225	BP	Carbohydrate	NA	Nucleotide-sugar metabolic process
+GO:0006629	BP	Lipid	NA	Lipid metabolic process
+GO:0009117	BP	Nucleotide	NA	Nucleotide metabolic process
+GO:0009116	BP	Nucleotide	NA	Nucleoside metabolic process
+GO:0006144	BP	Nucleotide	NA	Purine nucleobase metabolic process
+GO:0006206	BP	Nucleotide	NA	Pyrimidine nucleobase metabolic process
+GO:0051186	BP	Cofactor_Vit	NA	Cofactor metabolic process
+GO:0006766	BP	Cofactor_Vit	NA	Vitamin metabolic process
+GO:0006730	BP	Cofactor_Vit	NA	One-carbon metabolic process
+GO:0006778	BP	Cofactor_Vit	NA	Porphyrin-containing compound metabolic process
+GO:0006082	BP	OrganicAcid	GO:0006520;GO:0006631	Organic acid metabolic process (excl. amino/fatty acids)
+GO:0006066	BP	OrganicAcid	NA	Alcohol metabolic process
+GO:0042180	BP	OrganicAcid	NA	Cellular ketone metabolic process
+GO:0019748	BP	SmallMol_Other	NA	Secondary metabolic process
+GO:0042445	BP	SmallMol_Other	NA	Hormone metabolic process
+GO:0006805	BP	SmallMol_Other	NA	Xenobiotic metabolic process
+GO:0006790	BP	SmallMol_Other	NA	Sulfur compound metabolic process
+GO:0098869	BP	SmallMol_Other	NA	Cellular oxidant detoxification
+GO:0042744	BP	SmallMol_Other	NA	Hydrogen peroxide catabolic process

@@ -1,0 +1,20 @@
+# Large generated pipeline outputs (regenerate via scripts/ or workflow.Rmd)
+output/
+benchmarks/*/output/*.tsv
+
+# Unpublished yeast curation benchmark data & outputs (hold back until submission)
+benchmarks/02_yeast_rosario/input/
+benchmarks/02_yeast_rosario/output/
+
+# Keep pinned small external reference tables tracked (2.0 MB total)
+!external_data/
+!external_data/*
+
+# Rendered reports & R session files
+workflow.html
+*.html
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+*~

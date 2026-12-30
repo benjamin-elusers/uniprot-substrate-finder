@@ -1,0 +1,80 @@
+pathway_top	sub_class	sub_type
+Protein modification	Macro	Protein
+Protein biosynthesis	Macro	Protein
+Protein degradation	Macro	Protein
+tRNA modification	Macro	RNA
+Aminoacyl-tRNA biosynthesis	Macro	RNA
+mRNA processing	Macro	RNA
+Glycan metabolism	Macro	Macro_Other
+Glycan biosynthesis	Macro	Macro_Other
+Glycan degradation	Macro	Macro_Other
+Cell wall biogenesis	Macro	Macro_Other
+Bacterial outer membrane biogenesis	Macro	Macro_Other
+Signal transduction	Ambiguous	Ambiguous
+Amino-acid biosynthesis	SmallMol	AminoAcid
+Amino-acid degradation	SmallMol	AminoAcid
+Amino-acid metabolism	SmallMol	AminoAcid
+Amine and polyamine biosynthesis	SmallMol	AminoAcid
+Amine and polyamine degradation	SmallMol	AminoAcid
+Amine and polyamine metabolism	SmallMol	AminoAcid
+Carbohydrate degradation	SmallMol	Carbohydrate
+Carbohydrate metabolism	SmallMol	Carbohydrate
+Carbohydrate biosynthesis	SmallMol	Carbohydrate
+Nucleotide-sugar biosynthesis	SmallMol	Carbohydrate
+Polyol metabolism	SmallMol	Carbohydrate
+Amino-sugar metabolism	SmallMol	Carbohydrate
+Carbohydrate acid metabolism	SmallMol	Carbohydrate
+Lipid metabolism	SmallMol	Lipid
+Phospholipid metabolism	SmallMol	Lipid
+Glycerolipid metabolism	SmallMol	Lipid
+Sphingolipid metabolism	SmallMol	Lipid
+Isoprenoid biosynthesis	SmallMol	Lipid
+Steroid biosynthesis	SmallMol	Lipid
+Steroid metabolism	SmallMol	Lipid
+Glycolipid biosynthesis	SmallMol	Lipid
+Glycolipid metabolism	SmallMol	Lipid
+Membrane lipid metabolism	SmallMol	Lipid
+Terpene metabolism	SmallMol	Lipid
+Sesquiterpene biosynthesis	SmallMol	Lipid
+Alkene biosynthesis	SmallMol	Lipid
+Purine metabolism	SmallMol	Nucleotide
+Pyrimidine metabolism	SmallMol	Nucleotide
+Nucleoside biosynthesis	SmallMol	Nucleotide
+Cofactor biosynthesis	SmallMol	Cofactor_Vit
+Cofactor metabolism	SmallMol	Cofactor_Vit
+Cofactor degradation	SmallMol	Cofactor_Vit
+Porphyrin-containing compound metabolism	SmallMol	Cofactor_Vit
+One-carbon metabolism	SmallMol	Cofactor_Vit
+Quinol/quinone metabolism	SmallMol	Cofactor_Vit
+Siderophore biosynthesis	SmallMol	Cofactor_Vit
+Metabolic intermediate biosynthesis	SmallMol	OrganicAcid
+Metabolic intermediate metabolism	SmallMol	OrganicAcid
+Ketone metabolism	SmallMol	OrganicAcid
+Fermentation	SmallMol	OrganicAcid
+Aromatic compound metabolism	SmallMol	OrganicAcid
+Energy metabolism	SmallMol	OrganicAcid
+Alcohol metabolism	SmallMol	OrganicAcid
+Organic acid metabolism	SmallMol	OrganicAcid
+Secondary metabolite metabolism	SmallMol	SmallMol_Other
+Secondary metabolite biosynthesis	SmallMol	SmallMol_Other
+Hormone biosynthesis	SmallMol	SmallMol_Other
+Steroid hormone biosynthesis	SmallMol	SmallMol_Other
+Plant hormone biosynthesis	SmallMol	SmallMol_Other
+Mycotoxin biosynthesis	SmallMol	SmallMol_Other
+Carotenoid biosynthesis	SmallMol	SmallMol_Other
+Catecholamine biosynthesis	SmallMol	SmallMol_Other
+Alkaloid biosynthesis	SmallMol	SmallMol_Other
+Pigment biosynthesis	SmallMol	SmallMol_Other
+Flavonoid metabolism	SmallMol	SmallMol_Other
+Xenobiotic degradation	SmallMol	SmallMol_Other
+Polyketide biosynthesis	SmallMol	SmallMol_Other
+Antibiotic biosynthesis	SmallMol	SmallMol_Other
+Pheromone biosynthesis	SmallMol	SmallMol_Other
+Phytotoxin biosynthesis	SmallMol	SmallMol_Other
+Phytoalexin biosynthesis	SmallMol	SmallMol_Other
+Antifungal biosynthesis	SmallMol	SmallMol_Other
+Phenylpropanoid metabolism	SmallMol	SmallMol_Other
+Sulfur metabolism	SmallMol	SmallMol_Other
+Nitrogen metabolism	SmallMol	SmallMol_Other
+Organosulfur biosynthesis	SmallMol	SmallMol_Other
+Organosulfur degradation	SmallMol	SmallMol_Other

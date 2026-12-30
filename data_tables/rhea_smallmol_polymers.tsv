@@ -1,0 +1,15 @@
+pattern	description
+ubiquinone	Variable-length isoprenoid quinone (CoQn)
+ubiquinol	Variable-length isoprenoid quinol (CoQnH2)
+menaquinone	Variable-length isoprenoid quinone (MK-n)
+plastoquinone	Variable-length isoprenoid quinone (PQ-n)
+polyprenyl	Polyprenyl chain small-molecule lipid/intermediate
+polyprenol	Polyprenol chain lipid alcohol
+polyprenal	Polyprenal chain lipid aldehyde
+dolichol	Dolichol polyprenol lipid carrier
+dolichyl	Dolichyl phosphate / glycosyl-lipid intermediate
+dolichal	Dolichal lipid aldehyde
+[phosphate](n	Inorganic polyphosphate (repeating phosphate monomer)
+polyphosphate	Inorganic polyphosphate
+tetrahydrofolyl-(gamma-L-Glu)	Folylpolyglutamate cofactor (small molecule + short Glu tail)
+folylpolyglutamate	Folylpolyglutamate cofactor

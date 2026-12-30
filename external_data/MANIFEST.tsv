@@ -1,0 +1,6 @@
+filename	source_url	download_date	size_bytes	sha256	notes
+ec2go	https://current.geneontology.org/ontology/external2go/ec2go	2026-12-28	356352	1df1674cdc5547d4d25e6a744f628710daa89c52f406374e9174c4f5c4fe6aed	GO releases/2026-07-26 (4833 lines, EC->GO MF curated mapping)
+rhea_master_table.tsv.gz	https://www.rhea-db.org/rhea/?query=*&columns=rhea-id,equation,chebi,chebi-id,ec&format=tsv	2026-12-28	878592	b1f9ebccfcd5031370b35ed1aa0317e37145c25457b8610186dce2ca8d7cedc2	Official Rhea REST API bulk master table (19005 reactions; ftp.expasy.org timed out)
+rhea_sparql_flags.tsv.gz	https://sparql.rhea-db.org/sparql	2026-12-28	792576	8f23d04c70ae9735c0eb9640a1a1ca5b3989c7c5904190f51bfd16d852efe85b	Official Rhea RDF SPARQL query: rh:isTransport + compound RDF subclasses + ChEBI IDs (19005 master reactions)
+rhea-tsv (local dir)	https://ftp.expasy.org/databases/rhea/tsv/	2026-07-30	NA	NA	Pre-downloaded in EnzymeCAGE/dataset/uncharacterized_yeast/rhea (rhea-directions.tsv, rhea2go.tsv, rhea2ec.tsv, chebiId_name.tsv, rhea-reaction-smiles.tsv)
+uniprot_2026_01 (upstream)	https://ftp.uniprot.org/pub/databases/uniprot/previous_releases/release-2026_01/	2026-02-26	NA	NA	Pre-extracted to Parquet by uniprot-enzyme-finder v30 (203130941 entries + 105k stale duplicate in part_500000.parquet)

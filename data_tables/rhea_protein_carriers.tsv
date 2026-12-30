@@ -1,0 +1,21 @@
+carrier_pattern	role	example
+[cytochrome	redox_carrier	Fe(II)-[cytochrome b5] / Fe(III)-[cytochrome c]
+[ferredoxin]	redox_carrier	reduced/oxidized [2Fe-2S]-[ferredoxin]
+[flavodoxin]	redox_carrier	reduced/oxidized [flavodoxin]
+[adrenodoxin]	redox_carrier	reduced/oxidized [adrenodoxin]
+[putidaredoxin]	redox_carrier	reduced/oxidized [putidaredoxin]
+[rubredoxin]	redox_carrier	reduced/oxidized [rubredoxin]
+[plastocyanin]	redox_carrier	reduced/oxidized [plastocyanin]
+[azurin]	redox_carrier	reduced/oxidized [azurin]
+[ACP]	acyl_carrier	3-oxoacyl-[ACP] / holo-[ACP]
+ACP]	acyl_carrier	malonamoyl-[OxyC ACP]
+[acyl-carrier protein]	acyl_carrier	acyl-[acyl-carrier protein]
+[lipoyl-carrier protein]	acyl_carrier	dihydrolipoyl-[lipoyl-carrier protein]
+[biotin carboxyl-carrier protein]	carboxyl_carrier	carboxybiotin-[biotin carboxyl-carrier protein]
+[thioredoxin]	redox_carrier	oxidized/reduced [thioredoxin]
+[glutaredoxin]	redox_carrier	oxidized/reduced [glutaredoxin]
+[iron-sulfur	redox_carrier	[iron-sulfur] cluster protein
+[NADPH--hemoprotein reductase]	redox_carrier	reduced/oxidized [NADPH--hemoprotein reductase] (P450 partner)
+[electron-transfer flavoprotein]	redox_carrier	oxidized/reduced [electron-transfer flavoprotein]
+[electron-transferring flavoprotein]	redox_carrier	oxidized/reduced [electron-transferring flavoprotein]
+[mycocerosate synthase]	acyl_carrier	acyl-[mycocerosate synthase] (PKS/FAS carrier)
