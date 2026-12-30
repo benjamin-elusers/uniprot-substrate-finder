@@ -1,18 +1,46 @@
 # uniprot-substrate-finder
 
-A clean, modular, human-readable R pipeline that assigns **substrate classes** (`SmallMol`, `Macro`, `NonMetabolic`, `non_catalytic`), **chemical/macromolecular subtypes**, **confidence tiers**, and **exact Rhea–ChEBI substrate molecules** to eukaryotic reference enzymes and non-enzymes extracted by [`uniprot-enzyme-finder`](https://github.com/benjamin-elusers/uniprot-enzyme-finder).
+A modular, human-readable R pipeline that builds **ML-ready eukaryotic enzyme and substrate reference datasets** on top of [`uniprot-enzyme-finder`](https://github.com/benjamin-elusers/uniprot-enzyme-finder).
+
+This repository is **Stage 2** of a two-repo workflow:
+- **Stage 1 — [`uniprot-enzyme-finder`](https://github.com/benjamin-elusers/uniprot-enzyme-finder)** parses raw UniProtKB XML dumps (Swiss-Prot + TrEMBL), extracts catalytic annotations (EC numbers, active sites, reactions, kinetics, ECO evidence codes), and assigns each protein an initial enzyme type and quantitative catalytic confidence score (`enz_score`).
+- **Stage 2 — `uniprot-substrate-finder`** (this repo) starts from those scored eukaryotic reference tables (`UniProt 2026_01`, **12.38M** unique non-fragment proteins; canonical reviewed-only for *H. sapiens*) to:
+  1. Separate **high-quality (HQ) characterized** enzymes and non-enzymes from uncharacterized or ambiguous proteins.
+  2. Classify **what type of substrate** each enzyme acts on (`SmallMol` metabolic enzymes vs. `Macro` protein/DNA/RNA/glycan enzymes vs. `NonMetabolic` translocases/motors/generic NTPases).
+  3. Extract **exact curated substrate molecules** (ChEBI IDs and names) with currency/cofactor molecules separated.
 
 ---
 
-## Highlights
+## How It Works
 
-- **Zero CLI boilerplate**: All paths, release versions, and biological thresholds live in one file ([`config.R`](config.R)).
-- **Ontology-first, minimal regex**: Replaces brittle reaction-text regexes with official **Rhea RDF SPARQL** compound subclasses & `isTransport` flags, GO Consortium **`ec2go`**, Bioconductor **`GO.db`**, and small human-inspectable lookup tables in [`data_tables/`](data_tables/).
-- **Verified accuracy**:
-  - **0.00% catalytic leakage** (`all_ec`, `rhea_ids`, GO MF catalysis) across **5,961,337** characterized HQ eukaryotic non-enzymes.
-  - **95.0% overall agreement** (**95.6% Gold**, **98.8% `SmallMol`**, **87.4% coverage**, only **38 conflicts**) against Rosario's manually curated yeast benchmark (`n = 1,816`).
-  - **99.7%–100.0% exact non-currency ChEBI coverage** on `SmallMol` enzymes with currency/cofactor molecules cleanly separated.
-- **Compact, 1-row-per-accession deliverables**: Master table is only **49 MB** (`12.38M × 10 cols`).
+### 1. Curating Clean "HQ Characterized" Enzymes & Non-Enzymes (`Steps 00–01`)
+Not having an enzyme annotation in UniProt does **not** prove a protein is a non-enzyme — it may simply be uncharacterized. Step 01 separates these cleanly so downstream models train on reliable labels:
+- **Characterized vs. Uncharacterized**: Proteins lacking any non-root GO Molecular Function (`GO MF`) term, or carrying unknown-function names (`uncharacterized`, `hypothetical`, `DUF`, etc.), are labeled `uncharacterized` and excluded from training (`exclude_train = TRUE`).
+- **HQ Enzymes (`train_enzyme = "enzyme"`, 2.13M)**: `consensus` or `inferred` enzymes (`enz_score >= 50`) that are characterized and not flagged as catalytically inactive pseudoenzymes.
+- **HQ Characterized Non-Enzymes (`train_enzyme = "non_enzyme"`, 5.96M)**: Proteins with **zero** catalytic annotations (no EC number, active site, reaction, kinetics, catalytic domain, or catalytic `GO MF`), `enz_score` strictly below the enzyme cutoff (`[-20, 45]`), protein existence `PE 1–3`, at least one non-catalytic `GO MF` term, and no putative or enzyme-family name (filtering out cases like regulatory subunits of enzyme complexes).
+
+### 2. Classifying Substrates from 4 Structured Evidence Lines (`Steps 02–03`)
+Rather than relying on brittle free-text reaction regexes, substrate classification combines **4 ontology-backed sources** (binding-only GO terms are deliberately excluded because transporters and scaffolds bind small molecules without catalyzing reactions):
+1. **GO DAG (`GO.db`)**: catalytic `GO MF` sub-trees for macromolecule catalysis; metabolic `GO BP` sub-trees for small-molecule metabolism.
+2. **EC numbers**: explicit IUBMB subclass rules (`data_tables/ec_substrate_rules.tsv`), GO Consortium `ec2go`, and `rhea2ec`.
+3. **Rhea RDF ontology**: official `SmallMolecule`/`Polymer` compound classes and `isTransport` flags, refined with small curated lookup tables in [`data_tables/`](data_tables/) for variable-chain small molecules (e.g. dolichol, ubiquinone) and redox/acyl carrier proteins.
+4. **UniPathway**: curated mapping of all 79 top-level UniProt `cc_pathway` entries.
+
+Each enzyme is assigned a **`sub_class`** (`SmallMol`, `Macro`, or `NonMetabolic` for transport/motors/generic NTPases acting only on currency nucleotides), a substrate **`sub_type`**, and a confidence **`sub_tier`**:
+- **`Gold`** (**≥2 concordant sources** — used for `train_substrate`), **`Silver`** (1 source), or **`Conflict`** (disagreement between `SmallMol` and `Macro`, kept explicit rather than guessed).
+- HQ characterized non-enzymes are assigned `sub_class = "non_catalytic"` and `train_substrate = "None"` — never a substrate.
+
+### 3. Extracting Exact Substrate Molecules (`Step 04`)
+For enzymes linked to Rhea reactions, `UNIPROT_EUK_EXACT_SUBSTRATES.tsv.gz` records non-currency primary substrate ChEBI IDs and names while separating ubiquitous currency/cofactor molecules (`ATP`, `NAD(P)H`, `H2O`, metal ions, etc.) and tagging evidence provenance (`Exp`, `Curated`, `Automated`).
+
+---
+
+## Validation & Highlights
+
+- **0.00% catalytic leakage across 5,961,337 HQ characterized non-enzymes** (`benchmarks/01_nonenzyme_leakage/`): *Catalytic leakage* measures how many proteins in the negative training set still carry any residual catalytic signal (`all_ec`, `rhea_ids`, or catalytic `GO MF` terms). Auditing all 5.96M HQ non-enzymes confirms zero contamination.
+- **95.0% overall agreement with manual yeast curation** (`benchmarks/02_yeast_rosario/`): Tested against an independent expert curation of 1,816 *S. cerevisiae* enzymes verified via BRENDA and BioCyc — achieving **95.6% Gold agreement**, **98.8% `SmallMol` agreement**, **87.4% coverage**, and only **38 conflicts**.
+- **99.7%–100.0% exact non-currency ChEBI coverage** on `SmallMol` enzymes with Rhea reaction IDs.
+- **Simple, lightweight & reproducible**: Zero CLI boilerplate (all paths and thresholds live in [`config.R`](config.R)), compact **48.8 MB** master table (`12.38M × 10 cols`), and cleanly separated flags (`UNIPROT_EUK_FLAGS.tsv.gz`) and 1:1 organism taxonomy lookup (`UNIPROT_EUK_TAXONOMY.tsv`, `0.6 MB`).
 
 ---
 
